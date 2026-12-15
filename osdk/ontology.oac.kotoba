@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-hakken
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.hakkenoempricecomparison.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-hakken")
+  (:iri-base "https://itonami.cloud/ns/hakken-oem-price-comparison#")
+
+  (class :hakken-oem-price-comparison/BrandedProduct
+    (:extends [:kotoba/Resource])
+    (:implements [:hakken-oem-price-comparison/DomainGovernedArtifact])
+    (:primary-key :hakken-oem-price-comparison/entityId)
+    (:required [:hakken-oem-price-comparison/entityId :hakken-oem-price-comparison/brandName :hakken-oem-price-comparison/skuCode :hakken-oem-price-comparison/retailPriceYen :hakken-oem-price-comparison/discoveryStatus :hakken-oem-price-comparison/lastScannedAt])
+    (:invariant "A BrandedProduct must transition through phases in strict order: trend-scan → supplier-search → quality-eval → registered. No phase may be s")
+    (:meaning "governs"))
+
+  (class :hakken-oem-price-comparison/SupplierListing
+    (:extends [:kotoba/Resource])
+    (:implements [:hakken-oem-price-comparison/DomainGovernedArtifact])
+    (:primary-key :hakken-oem-price-comparison/entityId)
+    (:required [:hakken-oem-price-comparison/entityId :hakken-oem-price-comparison/supplierName :hakken-oem-price-comparison/listingUrl :hakken-oem-price-comparison/unitPriceYen :hakken-oem-price-comparison/minimumOrderQty :hakken-oem-price-comparison/scrapedAt])
+    (:invariant "A PriceGap is only viable for order placement when gapPercent exceeds the configured threshold and gapDirection is favorable.")
+    (:meaning "governs"))
+
+  (class :hakken-oem-price-comparison/PriceGap
+    (:extends [:kotoba/Resource])
+    (:implements [:hakken-oem-price-comparison/DomainGovernedArtifact])
+    (:primary-key :hakken-oem-price-comparison/entityId)
+    (:required [:hakken-oem-price-comparison/entityId :hakken-oem-price-comparison/gapPercent :hakken-oem-price-comparison/gapDirection :hakken-oem-price-comparison/computedAt :hakken-oem-price-comparison/isViable])
+    (:invariant "An OkaimonoOrder cannot be marked fulfilled unless it is linked to a PriceGap with isViable set to true.")
+    (:meaning "governs"))
+
+  (class :hakken-oem-price-comparison/OkaimonoOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:hakken-oem-price-comparison/DomainGovernedArtifact])
+    (:primary-key :hakken-oem-price-comparison/entityId)
+    (:required [:hakken-oem-price-comparison/entityId :hakken-oem-price-comparison/orderType :hakken-oem-price-comparison/quantity :hakken-oem-price-comparison/totalCostYen :hakken-oem-price-comparison/placedAt :hakken-oem-price-comparison/isFulfilled])
+    (:invariant "Once a TsukuruOrder is requested, its specification field becomes immutable and cannot be modified.")
+    (:meaning "governs"))
+
+  (class :hakken-oem-price-comparison/TsukuruOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:hakken-oem-price-comparison/DomainGovernedArtifact])
+    (:primary-key :hakken-oem-price-comparison/entityId)
+    (:required [:hakken-oem-price-comparison/entityId :hakken-oem-price-comparison/specification :hakken-oem-price-comparison/estimatedLeadDays :hakken-oem-price-comparison/estimatedCostYen :hakken-oem-price-comparison/requestedAt])
+    (:invariant "A SocialAnnouncement must be linked to a BrandedProduct whose discoveryStatus is 'registered' before it can be published.")
+    (:meaning "governs"))
+
+  (class :hakken-oem-price-comparison/SocialAnnouncement
+    (:extends [:kotoba/Resource])
+    (:implements [:hakken-oem-price-comparison/DomainGovernedArtifact])
+    (:primary-key :hakken-oem-price-comparison/entityId)
+    (:required [:hakken-oem-price-comparison/entityId :hakken-oem-price-comparison/platform :hakken-oem-price-comparison/headline :hakken-oem-price-comparison/publishedAt :hakken-oem-price-comparison/isActive])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A social-media or announcement record produced by the social-announce node for a promoted product."))
+
+  (relation :hakken-oem-price-comparison/hasSupplierListing
+    (:from :hakken-oem-price-comparison/BrandedProduct)
+    (:to :hakken-oem-price-comparison/SupplierListing)
+    (:foreign-key :hakken-oem-price-comparison/entityId))
+
+  (relation :hakken-oem-price-comparison/producesPriceGap
+    (:from :hakken-oem-price-comparison/SupplierListing)
+    (:to :hakken-oem-price-comparison/PriceGap)
+    (:foreign-key :hakken-oem-price-comparison/entityId))
+
+  (relation :hakken-oem-price-comparison/triggersOkaimonoOrder
+    (:from :hakken-oem-price-comparison/PriceGap)
+    (:to :hakken-oem-price-comparison/OkaimonoOrder)
+    (:foreign-key :hakken-oem-price-comparison/entityId))
+
+  (relation :hakken-oem-price-comparison/triggersTsukuruOrder
+    (:from :hakken-oem-price-comparison/BrandedProduct)
+    (:to :hakken-oem-price-comparison/TsukuruOrder)
+    (:foreign-key :hakken-oem-price-comparison/entityId))
+
+  (relation :hakken-oem-price-comparison/announcesSocial
+    (:from :hakken-oem-price-comparison/BrandedProduct)
+    (:to :hakken-oem-price-comparison/SocialAnnouncement)
+    (:foreign-key :hakken-oem-price-comparison/entityId))
+
+  (action :hakken-oem-price-comparison/register-branded-product
+    (:target :hakken-oem-price-comparison/BrandedProduct)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new branded product into the discovery pipeline and sets its initial phase to trend-scan."))
+
+  (action :hakken-oem-price-comparison/promote-discovery-phase
+    (:target :hakken-oem-price-comparison/BrandedProduct)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Advances the discovery status of a branded product to the next pipeline phase (trend-scan → supplier-search → quality-eval → registered)."))
+
+  (action :hakken-oem-price-comparison/place-okaimono-order
+    (:target :hakken-oem-price-comparison/OkaimonoOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new okaimono order (dropship or register) linked to a qualified price gap."))
+
+  (action :hakken-oem-price-comparison/request-tsukuru-manufacture
+    (:target :hakken-oem-price-comparison/TsukuruOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a custom-manufacturing request for a branded product based on its specification."))
+
+  (action :hakken-oem-price-comparison/publish-social-announcement
+    (:target :hakken-oem-price-comparison/SocialAnnouncement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates and publishes a social announcement for a branded product that has passed quality evaluation."))
+
+)
