@@ -2,9 +2,31 @@ export const REPO_FULL_NAME = "cloud-itonami/app-itonami-hakken" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-hakken-v1" as const;
 export const ONTOLOGY_NAMESPACE = "cloud.itonami.hakkenoempricecomparison" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiHakken" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Hakken OEM Price Discovery Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for the branded-product vs OEM/supplier price-comparison pipeline that ingests listings, detects price gaps, and promotes qualified products through a kotoba knowledge graph." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
+export const ONTOLOGY_DISPLAY_NAME = "Hakken Discovery Ontology" as const;
+export const ONTOLOGY_SUMMARY = "Ontology for the branded-product vs OEM price-comparison discovery pipeline that ingests supplier listings, detects price gaps, and records findings without executing commerce." as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "hakkenOemPriceComparisonToRepositoryAnchor",
+    "fromObject": "BrandedProduct",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "hakkenOemPriceComparisonToCanonicalParent",
+    "fromObject": "BrandedProduct",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 4 as const;
 export const SDK_PACKAGE_NAME = "@itonami/hakken-oem-price-comparison-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
@@ -30,7 +52,7 @@ export const ACTION_BINDINGS = {
     "primaryKey": "entityId"
   },
   "promote-discovery-phase": {
-    "objectType": "BrandedProduct",
+    "objectType": "PriceGap",
     "primaryKey": "entityId"
   },
   "place-okaimono-order": {

@@ -17,15 +17,19 @@ import type {
 
 export namespace TsukuruOrder {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'deadline'
     | 'egressPermitted'
     | 'entityId'
-    | 'estimatedCostYen'
-    | 'estimatedLeadDays'
+    | 'estimatedCost'
     | 'executionMode'
     | 'governanceStatus'
-    | 'requestedAt'
-    | 'specification'
+    | 'isApproved'
+    | 'manufactureRequestDate'
+    | 'ontologyVerificationState'
+    | 'quantity'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -37,9 +41,21 @@ export namespace TsukuruOrder {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Deadline'
+     */
+    readonly deadline: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -55,15 +71,9 @@ export namespace TsukuruOrder {
     /**
      *   property status: active
      *
-     *   display name: 'EstimatedCostYen'
+     *   display name: 'EstimatedCost'
      */
-    readonly estimatedCostYen: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EstimatedLeadDays'
-     */
-    readonly estimatedLeadDays: $PropType['integer'] | undefined;
+    readonly estimatedCost: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +89,33 @@ export namespace TsukuruOrder {
     /**
      *   property status: active
      *
-     *   display name: 'RequestedAt'
+     *   display name: 'IsApproved'
      */
-    readonly requestedAt: $PropType['timestamp'] | undefined;
+    readonly isApproved: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Specification'
+     *   display name: 'ManufactureRequestDate'
      */
-    readonly specification: $PropType['string'] | undefined;
+    readonly manufactureRequestDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Quantity'
+     */
+    readonly quantity: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +158,7 @@ export interface TsukuruOrder extends $ObjectTypeDefinition {
     strictProps: TsukuruOrder.StrictProps;
     requiredProps: 'entityId';
     apiName: 'TsukuruOrder';
-    description: 'A custom-manufacturing or made-to-order request initiated by the tsukuru-order node.';
+    description: 'A manufacturing request sent to a supplier for custom or branded production.';
     displayName: 'Tsukuru Order';
     icon: {
       type: 'blueprint';
@@ -139,10 +167,10 @@ export interface TsukuruOrder extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       brandedProduct: $ObjectMetadata.Link<BrandedProduct, false>;
@@ -154,9 +182,21 @@ export interface TsukuruOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Deadline'
+       */
+      deadline: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -172,15 +212,9 @@ export interface TsukuruOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EstimatedCostYen'
+       *   display name: 'EstimatedCost'
        */
-      estimatedCostYen: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EstimatedLeadDays'
-       */
-      estimatedLeadDays: $PropertyDef<'integer', 'nullable', 'single'>;
+      estimatedCost: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +230,33 @@ export interface TsukuruOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RequestedAt'
+       *   display name: 'IsApproved'
        */
-      requestedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Specification'
+       *   display name: 'ManufactureRequestDate'
        */
-      specification: $PropertyDef<'string', 'nullable', 'single'>;
+      manufactureRequestDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Quantity'
+       */
+      quantity: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

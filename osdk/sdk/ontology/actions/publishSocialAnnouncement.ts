@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace publishSocialAnnouncement {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    contentHash: {
+      displayName: 'ContentHash';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -22,6 +34,12 @@ export namespace publishSocialAnnouncement {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    engagementCount: {
+      displayName: 'EngagementCount';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
     };
     entityId: {
       displayName: 'EntityId';
@@ -41,17 +59,17 @@ export namespace publishSocialAnnouncement {
       nullable: false;
       type: 'string';
     };
-    headline: {
-      displayName: 'Headline';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    isActive: {
-      displayName: 'IsActive';
+    isPublished: {
+      displayName: 'IsPublished';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     platform: {
       displayName: 'Platform';
@@ -59,11 +77,17 @@ export namespace publishSocialAnnouncement {
       nullable: false;
       type: 'string';
     };
-    publishedAt: {
-      displayName: 'PublishedAt';
+    publishTimestamp: {
+      displayName: 'PublishTimestamp';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,12 +104,18 @@ export namespace publishSocialAnnouncement {
   };
 
   /**
-   * Creates and publishes a social announcement for a branded product that has passed quality evaluation.
+   * Publishes a social media announcement about a discovered price gap or product.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly contentHash?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly engagementCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
@@ -93,13 +123,15 @@ export namespace publishSocialAnnouncement {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly headline: ActionParam.PrimitiveType<'string'>;
+    readonly isPublished?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly platform: ActionParam.PrimitiveType<'string'>;
 
-    readonly publishedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly publishTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace publishSocialAnnouncement {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates and publishes a social announcement for a branded product that has passed quality evaluation.
+     * Publishes a social media announcement about a discovered price gap or product.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishSocialAnnouncement.Params,
@@ -124,28 +156,32 @@ export namespace publishSocialAnnouncement {
 }
 
 /**
- * Creates and publishes a social announcement for a branded product that has passed quality evaluation.
+ * Publishes a social media announcement about a discovered price gap or product.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [contentHash]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"integer">} engagementCount
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} headline
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isPublished]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} platform
- * @param {ActionParam.PrimitiveType<"timestamp">} publishedAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} publishTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface publishSocialAnnouncement extends ActionDefinition<publishSocialAnnouncement.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishSocialAnnouncement';
-    description: 'Creates and publishes a social announcement for a branded product that has passed quality evaluation.';
+    description: 'Publishes a social media announcement about a discovered price gap or product.';
     displayName: 'Publish Social Announcement';
     modifiedEntities: {
       SocialAnnouncement: {

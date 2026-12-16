@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { BrandedProduct } from './BrandedProduct.js';
+import type { PriceGap } from './PriceGap.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +17,39 @@ import type {
 
 export namespace SocialAnnouncement {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'contentHash'
     | 'createdAt'
     | 'egressPermitted'
+    | 'engagementCount'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'headline'
-    | 'isActive'
+    | 'isPublished'
+    | 'ontologyVerificationState'
     | 'platform'
-    | 'publishedAt'
+    | 'publishTimestamp'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly brandedProduct: $SingleLinkAccessor<BrandedProduct>;
+    readonly priceGap: $SingleLinkAccessor<PriceGap>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ContentHash'
+     */
+    readonly contentHash: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,6 +62,12 @@ export namespace SocialAnnouncement {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EngagementCount'
+     */
+    readonly engagementCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -67,15 +89,15 @@ export namespace SocialAnnouncement {
     /**
      *   property status: active
      *
-     *   display name: 'Headline'
+     *   display name: 'IsPublished'
      */
-    readonly headline: $PropType['string'] | undefined;
+    readonly isPublished: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +107,15 @@ export namespace SocialAnnouncement {
     /**
      *   property status: active
      *
-     *   display name: 'PublishedAt'
+     *   display name: 'PublishTimestamp'
      */
-    readonly publishedAt: $PropType['timestamp'] | undefined;
+    readonly publishTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +158,7 @@ export interface SocialAnnouncement extends $ObjectTypeDefinition {
     strictProps: SocialAnnouncement.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SocialAnnouncement';
-    description: 'A social-media or announcement record produced by the social-announce node for a promoted product.';
+    description: 'A published social media announcement about a discovered product or price gap.';
     displayName: 'Social Announcement';
     icon: {
       type: 'blueprint';
@@ -139,18 +167,30 @@ export interface SocialAnnouncement extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      brandedProduct: $ObjectMetadata.Link<BrandedProduct, false>;
+      priceGap: $ObjectMetadata.Link<PriceGap, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ContentHash'
+       */
+      contentHash: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -163,6 +203,12 @@ export interface SocialAnnouncement extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EngagementCount'
+       */
+      engagementCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,15 +230,15 @@ export interface SocialAnnouncement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Headline'
+       *   display name: 'IsPublished'
        */
-      headline: $PropertyDef<'string', 'nullable', 'single'>;
+      isPublished: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +248,15 @@ export interface SocialAnnouncement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PublishedAt'
+       *   display name: 'PublishTimestamp'
        */
-      publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      publishTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

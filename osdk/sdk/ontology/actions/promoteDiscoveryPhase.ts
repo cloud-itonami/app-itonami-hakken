@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace promoteDiscoveryPhase {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    brandName: {
-      displayName: 'BrandName';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
+    };
+    confidenceScore: {
+      displayName: 'ConfidenceScore';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -23,11 +29,11 @@ export namespace promoteDiscoveryPhase {
       nullable: false;
       type: 'timestamp';
     };
-    discoveryStatus: {
-      displayName: 'DiscoveryStatus';
+    detectionTimestamp: {
+      displayName: 'DetectionTimestamp';
       multiplicity: false;
-      nullable: true;
-      type: 'string';
+      nullable: false;
+      type: 'timestamp';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,28 +53,40 @@ export namespace promoteDiscoveryPhase {
       nullable: false;
       type: 'string';
     };
+    gapAmount: {
+      displayName: 'GapAmount';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    gapRatio: {
+      displayName: 'GapRatio';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    lastScannedAt: {
-      displayName: 'LastScannedAt';
+    isSignificant: {
+      displayName: 'IsSignificant';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'boolean';
     };
-    retailPriceYen: {
-      displayName: 'RetailPriceYen';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'string';
     };
-    skuCode: {
-      displayName: 'SkuCode';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,14 +104,16 @@ export namespace promoteDiscoveryPhase {
   };
 
   /**
-   * Advances the discovery status of a branded product to the next pipeline phase (trend-scan → supplier-search → quality-eval → registered).
+   * Promotes a detected price gap to the next phase of the discovery pipeline after quality evaluation.
    */
   export interface Params {
-    readonly brandName: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly confidenceScore?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly discoveryStatus?: ActionParam.PrimitiveType<'string'> | null;
+    readonly detectionTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -101,13 +121,17 @@ export namespace promoteDiscoveryPhase {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly gapAmount: ActionParam.PrimitiveType<'double'>;
+
+    readonly gapRatio: ActionParam.PrimitiveType<'double'>;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastScannedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly isSignificant?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly retailPriceYen: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly skuCode: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace promoteDiscoveryPhase {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Advances the discovery status of a branded product to the next pipeline phase (trend-scan → supplier-search → quality-eval → registered).
+     * Promotes a detected price gap to the next phase of the discovery pipeline after quality evaluation.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: promoteDiscoveryPhase.Params,
@@ -132,32 +156,35 @@ export namespace promoteDiscoveryPhase {
 }
 
 /**
- * Advances the discovery status of a branded product to the next pipeline phase (trend-scan → supplier-search → quality-eval → registered).
+ * Promotes a detected price gap to the next phase of the discovery pipeline after quality evaluation.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} brandName
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"double">} [confidenceScore]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} [discoveryStatus]
+ * @param {ActionParam.PrimitiveType<"timestamp">} detectionTimestamp
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"double">} gapAmount
+ * @param {ActionParam.PrimitiveType<"double">} gapRatio
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastScannedAt]
- * @param {ActionParam.PrimitiveType<"double">} retailPriceYen
- * @param {ActionParam.PrimitiveType<"string">} skuCode
+ * @param {ActionParam.PrimitiveType<"boolean">} [isSignificant]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface promoteDiscoveryPhase extends ActionDefinition<promoteDiscoveryPhase.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'promoteDiscoveryPhase';
-    description: 'Advances the discovery status of a branded product to the next pipeline phase (trend-scan → supplier-search → quality-eval → registered).';
+    description: 'Promotes a detected price gap to the next phase of the discovery pipeline after quality evaluation.';
     displayName: 'Promote Discovery Phase';
     modifiedEntities: {
-      BrandedProduct: {
+      PriceGap: {
         created: true;
         modified: false;
       };

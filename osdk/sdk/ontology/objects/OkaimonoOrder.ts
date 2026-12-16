@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PriceGap } from './PriceGap.js';
+import type { BrandedProduct } from './BrandedProduct.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +17,33 @@ import type {
 
 export namespace OkaimonoOrder {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isFulfilled'
-    | 'orderType'
-    | 'placedAt'
-    | 'quantity'
-    | 'totalCostYen'
+    | 'isDropship'
+    | 'ontologyVerificationState'
+    | 'orderDate'
+    | 'orderNumber'
+    | 'repositoryAnchorId'
+    | 'status'
+    | 'totalAmount'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly priceGap: $SingleLinkAccessor<PriceGap>;
+    readonly brandedProduct: $SingleLinkAccessor<BrandedProduct>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,33 +77,45 @@ export namespace OkaimonoOrder {
     /**
      *   property status: active
      *
-     *   display name: 'IsFulfilled'
+     *   display name: 'IsDropship'
      */
-    readonly isFulfilled: $PropType['boolean'] | undefined;
+    readonly isDropship: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OrderType'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly orderType: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlacedAt'
+     *   display name: 'OrderDate'
      */
-    readonly placedAt: $PropType['timestamp'] | undefined;
+    readonly orderDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Quantity'
+     *   display name: 'OrderNumber'
      */
-    readonly quantity: $PropType['integer'] | undefined;
+    readonly orderNumber: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalCostYen'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly totalCostYen: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Status'
+     */
+    readonly status: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TotalAmount'
+     */
+    readonly totalAmount: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface OkaimonoOrder extends $ObjectTypeDefinition {
     strictProps: OkaimonoOrder.StrictProps;
     requiredProps: 'entityId';
     apiName: 'OkaimonoOrder';
-    description: 'A dropship or direct order placed through the okaimono pipeline nodes for a qualified product.';
+    description: 'A placed order record for a branded product discovered through the pipeline.';
     displayName: 'Okaimono Order';
     icon: {
       type: 'blueprint';
@@ -146,18 +167,24 @@ export interface OkaimonoOrder extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      priceGap: $ObjectMetadata.Link<PriceGap, false>;
+      brandedProduct: $ObjectMetadata.Link<BrandedProduct, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +218,45 @@ export interface OkaimonoOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsFulfilled'
+       *   display name: 'IsDropship'
        */
-      isFulfilled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isDropship: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OrderType'
+       *   display name: 'OntologyVerificationState'
        */
-      orderType: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlacedAt'
+       *   display name: 'OrderDate'
        */
-      placedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      orderDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Quantity'
+       *   display name: 'OrderNumber'
        */
-      quantity: $PropertyDef<'integer', 'nullable', 'single'>;
+      orderNumber: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalCostYen'
+       *   display name: 'RepositoryAnchorId'
        */
-      totalCostYen: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Status'
+       */
+      status: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TotalAmount'
+       */
+      totalAmount: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

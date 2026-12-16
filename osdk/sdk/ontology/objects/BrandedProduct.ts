@@ -1,9 +1,11 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SupplierListing } from './SupplierListing.js';
+import type { PriceGap } from './PriceGap.js';
+import type { OkaimonoOrder } from './OkaimonoOrder.js';
 import type { TsukuruOrder } from './TsukuruOrder.js';
-import type { SocialAnnouncement } from './SocialAnnouncement.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,22 +21,27 @@ import type {
 
 export namespace BrandedProduct {
   export type PropertyKeys =
-    | 'brandName'
+    | 'canonicalTargetId'
+    | 'categoryCode'
     | 'createdAt'
-    | 'discoveryStatus'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastScannedAt'
-    | 'retailPriceYen'
-    | 'skuCode'
+    | 'isActive'
+    | 'ontologyVerificationState'
+    | 'productName'
+    | 'registrationTimestamp'
+    | 'repositoryAnchorId'
+    | 'retailPrice'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly socialAnnouncements: SocialAnnouncement.ObjectSet;
-    readonly supplierListings: SupplierListing.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly okaimonoOrders: OkaimonoOrder.ObjectSet;
+    readonly priceGaps: PriceGap.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly tsukuruOrders: TsukuruOrder.ObjectSet;
   }
 
@@ -42,21 +49,21 @@ export namespace BrandedProduct {
     /**
      *   property status: active
      *
-     *   display name: 'BrandName'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly brandName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CategoryCode'
+     */
+    readonly categoryCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DiscoveryStatus'
-     */
-    readonly discoveryStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -84,21 +91,39 @@ export namespace BrandedProduct {
     /**
      *   property status: active
      *
-     *   display name: 'LastScannedAt'
+     *   display name: 'IsActive'
      */
-    readonly lastScannedAt: $PropType['timestamp'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RetailPriceYen'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly retailPriceYen: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SkuCode'
+     *   display name: 'ProductName'
      */
-    readonly skuCode: $PropType['string'] | undefined;
+    readonly productName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegistrationTimestamp'
+     */
+    readonly registrationTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RetailPrice'
+     */
+    readonly retailPrice: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +166,7 @@ export interface BrandedProduct extends $ObjectTypeDefinition {
     strictProps: BrandedProduct.StrictProps;
     requiredProps: 'entityId';
     apiName: 'BrandedProduct';
-    description: 'A branded consumer product under discovery, identified by its brand and SKU.';
+    description: 'A branded consumer product registered in the discovery catalogue for OEM price comparison.';
     displayName: 'Branded Product';
     icon: {
       type: 'blueprint';
@@ -150,14 +175,16 @@ export interface BrandedProduct extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      socialAnnouncements: $ObjectMetadata.Link<SocialAnnouncement, true>;
-      supplierListings: $ObjectMetadata.Link<SupplierListing, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      okaimonoOrders: $ObjectMetadata.Link<OkaimonoOrder, true>;
+      priceGaps: $ObjectMetadata.Link<PriceGap, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       tsukuruOrders: $ObjectMetadata.Link<TsukuruOrder, true>;
     };
     pluralDisplayName: '';
@@ -167,21 +194,21 @@ export interface BrandedProduct extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BrandName'
+       *   display name: 'CanonicalTargetId'
        */
-      brandName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CategoryCode'
+       */
+      categoryCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DiscoveryStatus'
-       */
-      discoveryStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,21 +236,39 @@ export interface BrandedProduct extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastScannedAt'
+       *   display name: 'IsActive'
        */
-      lastScannedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RetailPriceYen'
+       *   display name: 'OntologyVerificationState'
        */
-      retailPriceYen: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SkuCode'
+       *   display name: 'ProductName'
        */
-      skuCode: $PropertyDef<'string', 'nullable', 'single'>;
+      productName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegistrationTimestamp'
+       */
+      registrationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RetailPrice'
+       */
+      retailPrice: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
