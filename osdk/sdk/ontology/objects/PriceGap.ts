@@ -1,8 +1,9 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { BrandedProduct } from './BrandedProduct.js';
 import type { SupplierListing } from './SupplierListing.js';
-import type { OkaimonoOrder } from './OkaimonoOrder.js';
+import type { SocialAnnouncement } from './SocialAnnouncement.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,36 +19,53 @@ import type {
 
 export namespace PriceGap {
   export type PropertyKeys =
-    | 'computedAt'
+    | 'canonicalTargetId'
+    | 'confidenceScore'
     | 'createdAt'
+    | 'detectionTimestamp'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'gapDirection'
-    | 'gapPercent'
+    | 'gapAmount'
+    | 'gapRatio'
     | 'governanceStatus'
-    | 'isViable'
+    | 'isSignificant'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly okaimonoOrders: OkaimonoOrder.ObjectSet;
-    readonly supplierListing: $SingleLinkAccessor<SupplierListing>;
+    readonly brandedProduct: $SingleLinkAccessor<BrandedProduct>;
+    readonly socialAnnouncements: SocialAnnouncement.ObjectSet;
+    readonly supplierListings: SupplierListing.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ComputedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly computedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConfidenceScore'
+     */
+    readonly confidenceScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DetectionTimestamp'
+     */
+    readonly detectionTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -69,15 +87,15 @@ export namespace PriceGap {
     /**
      *   property status: active
      *
-     *   display name: 'GapDirection'
+     *   display name: 'GapAmount'
      */
-    readonly gapDirection: $PropType['string'] | undefined;
+    readonly gapAmount: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'GapPercent'
+     *   display name: 'GapRatio'
      */
-    readonly gapPercent: $PropType['double'] | undefined;
+    readonly gapRatio: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -87,9 +105,21 @@ export namespace PriceGap {
     /**
      *   property status: active
      *
-     *   display name: 'IsViable'
+     *   display name: 'IsSignificant'
      */
-    readonly isViable: $PropType['boolean'] | undefined;
+    readonly isSignificant: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +162,7 @@ export interface PriceGap extends $ObjectTypeDefinition {
     strictProps: PriceGap.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PriceGap';
-    description: "A computed price differential between a branded product's retail price and a supplier listing, produced by the gap-analysis node.";
+    description: 'A detected price differential between a branded product and a supplier listing, recorded by the discovery pipeline.';
     displayName: 'Price Gap';
     icon: {
       type: 'blueprint';
@@ -141,14 +171,15 @@ export interface PriceGap extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      okaimonoOrders: $ObjectMetadata.Link<OkaimonoOrder, true>;
-      supplierListing: $ObjectMetadata.Link<SupplierListing, false>;
+      brandedProduct: $ObjectMetadata.Link<BrandedProduct, false>;
+      socialAnnouncements: $ObjectMetadata.Link<SocialAnnouncement, true>;
+      supplierListings: $ObjectMetadata.Link<SupplierListing, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -157,15 +188,27 @@ export interface PriceGap extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ComputedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      computedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConfidenceScore'
+       */
+      confidenceScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DetectionTimestamp'
+       */
+      detectionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -187,15 +230,15 @@ export interface PriceGap extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GapDirection'
+       *   display name: 'GapAmount'
        */
-      gapDirection: $PropertyDef<'string', 'nullable', 'single'>;
+      gapAmount: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GapPercent'
+       *   display name: 'GapRatio'
        */
-      gapPercent: $PropertyDef<'double', 'nullable', 'single'>;
+      gapRatio: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,9 +248,21 @@ export interface PriceGap extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsViable'
+       *   display name: 'IsSignificant'
        */
-      isViable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isSignificant: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

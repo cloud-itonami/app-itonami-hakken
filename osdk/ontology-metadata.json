@@ -2,7 +2,7 @@
   "actionTypes": {
     "place-okaimono-order": {
       "apiName": "place-okaimono-order",
-      "description": "Creates a new okaimono order (dropship or register) linked to a qualified price gap.",
+      "description": "Creates a new order record for a branded product identified through price gap discovery.",
       "displayName": "Place Okaimono Order",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -100,48 +109,66 @@
             }
           }
         },
-        "isFulfilled": {
+        "isDropship": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsFulfilled",
+          "displayName": "IsDropship",
           "required": false,
           "typeClasses": []
         },
-        "orderType": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "OrderType",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "placedAt": {
+        "orderDate": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "PlacedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "quantity": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "Quantity",
+          "displayName": "OrderDate",
           "required": true,
           "typeClasses": []
         },
-        "totalCostYen": {
+        "orderNumber": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OrderNumber",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "status": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Status",
+          "required": false,
+          "typeClasses": []
+        },
+        "totalAmount": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "TotalCostYen",
+          "displayName": "TotalAmount",
           "required": true,
           "typeClasses": []
         },
@@ -169,22 +196,31 @@
     },
     "promote-discovery-phase": {
       "apiName": "promote-discovery-phase",
-      "description": "Advances the discovery status of a branded product to the next pipeline phase (trend-scan → supplier-search → quality-eval → registered).",
+      "description": "Promotes a detected price gap to the next phase of the discovery pipeline after quality evaluation.",
       "displayName": "Promote Discovery Phase",
       "operations": [
         {
-          "objectTypeApiName": "BrandedProduct",
+          "objectTypeApiName": "PriceGap",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "brandName": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BrandName",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "confidenceScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ConfidenceScore",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -196,13 +232,13 @@
           "required": true,
           "typeClasses": []
         },
-        "discoveryStatus": {
+        "detectionTimestamp": {
           "dataType": {
-            "type": "string"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "DiscoveryStatus",
-          "required": false,
+          "displayName": "DetectionTimestamp",
+          "required": true,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -250,6 +286,24 @@
             }
           }
         },
+        "gapAmount": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "GapAmount",
+          "required": true,
+          "typeClasses": []
+        },
+        "gapRatio": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "GapRatio",
+          "required": true,
+          "typeClasses": []
+        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -285,31 +339,31 @@
             }
           }
         },
-        "lastScannedAt": {
+        "isSignificant": {
           "dataType": {
-            "type": "timestamp"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "LastScannedAt",
+          "displayName": "IsSignificant",
           "required": false,
           "typeClasses": []
         },
-        "retailPriceYen": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "RetailPriceYen",
-          "required": true,
-          "typeClasses": []
-        },
-        "skuCode": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SkuCode",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -336,7 +390,7 @@
     },
     "publish-social-announcement": {
       "apiName": "publish-social-announcement",
-      "description": "Creates and publishes a social announcement for a branded product that has passed quality evaluation.",
+      "description": "Publishes a social media announcement about a discovered price gap or product.",
       "displayName": "Publish Social Announcement",
       "operations": [
         {
@@ -345,6 +399,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "contentHash": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ContentHash",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -360,6 +432,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "engagementCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "EngagementCount",
           "required": true,
           "typeClasses": []
         },
@@ -434,21 +515,21 @@
             }
           }
         },
-        "headline": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Headline",
-          "required": true,
-          "typeClasses": []
-        },
-        "isActive": {
+        "isPublished": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsActive",
+          "displayName": "IsPublished",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -461,13 +542,22 @@
           "required": true,
           "typeClasses": []
         },
-        "publishedAt": {
+        "publishTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "PublishedAt",
+          "displayName": "PublishTimestamp",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -494,7 +584,7 @@
     },
     "register-branded-product": {
       "apiName": "register-branded-product",
-      "description": "Registers a new branded product into the discovery pipeline and sets its initial phase to trend-scan.",
+      "description": "Registers a new branded product into the discovery catalogue with retail price and ISIC category.",
       "displayName": "Register Branded Product",
       "operations": [
         {
@@ -503,12 +593,21 @@
         }
       ],
       "parameters": {
-        "brandName": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BrandName",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "categoryCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CategoryCode",
           "required": true,
           "typeClasses": []
         },
@@ -519,15 +618,6 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
-          "typeClasses": []
-        },
-        "discoveryStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DiscoveryStatus",
-          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -610,30 +700,57 @@
             }
           }
         },
-        "lastScannedAt": {
+        "isActive": {
           "dataType": {
-            "type": "timestamp"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "LastScannedAt",
+          "displayName": "IsActive",
           "required": false,
           "typeClasses": []
         },
-        "retailPriceYen": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "RetailPriceYen",
-          "required": true,
-          "typeClasses": []
-        },
-        "skuCode": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SkuCode",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "productName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ProductName",
+          "required": true,
+          "typeClasses": []
+        },
+        "registrationTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RegistrationTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "retailPrice": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "RetailPrice",
           "required": true,
           "typeClasses": []
         },
@@ -661,7 +778,7 @@
     },
     "request-tsukuru-manufacture": {
       "apiName": "request-tsukuru-manufacture",
-      "description": "Initiates a custom-manufacturing request for a branded product based on its specification.",
+      "description": "Submits a manufacturing request to a supplier for custom production of a branded product.",
       "displayName": "Request Tsukuru Manufacture",
       "operations": [
         {
@@ -670,6 +787,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -677,6 +803,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "deadline": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "Deadline",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -697,21 +832,12 @@
           "required": true,
           "typeClasses": []
         },
-        "estimatedCostYen": {
+        "estimatedCost": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "EstimatedCostYen",
-          "required": true,
-          "typeClasses": []
-        },
-        "estimatedLeadDays": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "EstimatedLeadDays",
+          "displayName": "EstimatedCost",
           "required": true,
           "typeClasses": []
         },
@@ -777,22 +903,49 @@
             }
           }
         },
-        "requestedAt": {
+        "isApproved": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsApproved",
+          "required": false,
+          "typeClasses": []
+        },
+        "manufactureRequestDate": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "RequestedAt",
-          "required": false,
+          "displayName": "ManufactureRequestDate",
+          "required": true,
           "typeClasses": []
         },
-        "specification": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Specification",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "quantity": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "Quantity",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -820,117 +973,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-hakken under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "BrandedProduct": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -939,27 +1084,45 @@
       },
       "linkTypes": [
         {
-          "apiName": "supplierListings",
+          "apiName": "priceGaps",
           "cardinality": "MANY",
-          "displayName": "supplierListings",
-          "linkTypeRid": "ri.BrandedProduct.has-supplier-listing.SupplierListing",
-          "objectTypeApiName": "SupplierListing",
+          "displayName": "priceGaps",
+          "linkTypeRid": "ri.BrandedProduct.branded-product-has-price-gap.PriceGap",
+          "objectTypeApiName": "PriceGap",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "okaimonoOrders",
+          "cardinality": "MANY",
+          "displayName": "okaimonoOrders",
+          "linkTypeRid": "ri.BrandedProduct.branded-product-has-okaimono-order.OkaimonoOrder",
+          "objectTypeApiName": "OkaimonoOrder",
           "status": "ACTIVE"
         },
         {
           "apiName": "tsukuruOrders",
           "cardinality": "MANY",
           "displayName": "tsukuruOrders",
-          "linkTypeRid": "ri.BrandedProduct.triggers-tsukuru-order.TsukuruOrder",
+          "linkTypeRid": "ri.BrandedProduct.branded-product-has-tsukuru-order.TsukuruOrder",
           "objectTypeApiName": "TsukuruOrder",
           "status": "ACTIVE"
         },
         {
-          "apiName": "socialAnnouncements",
-          "cardinality": "MANY",
-          "displayName": "socialAnnouncements",
-          "linkTypeRid": "ri.BrandedProduct.announces-social.SocialAnnouncement",
-          "objectTypeApiName": "SocialAnnouncement",
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.hakken-oem-price-comparison-to-repository-anchor.BrandedProduct",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.hakken-oem-price-comparison-to-canonical-parent.BrandedProduct",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -967,7 +1130,7 @@
         "aliases": [],
         "apiName": "BrandedProduct",
         "datasources": [],
-        "description": "A branded consumer product under discovery, identified by its brand and SKU.",
+        "description": "A branded consumer product registered in the discovery catalogue for OEM price comparison.",
         "displayName": "Branded Product",
         "icon": {
           "color": "#2D72D2",
@@ -977,12 +1140,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "brandName": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BrandName",
-            "rid": "ri.BrandedProduct.brandName",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BrandedProduct.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "categoryCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CategoryCode",
+            "rid": "ri.BrandedProduct.categoryCode",
             "status": {
               "type": "active"
             },
@@ -995,18 +1170,6 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.BrandedProduct.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "discoveryStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DiscoveryStatus",
-            "rid": "ri.BrandedProduct.discoveryStatus",
             "status": {
               "type": "active"
             },
@@ -1061,36 +1224,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastScannedAt": {
+          "isActive": {
             "dataType": {
-              "type": "timestamp"
+              "type": "boolean"
             },
-            "displayName": "LastScannedAt",
-            "rid": "ri.BrandedProduct.lastScannedAt",
+            "displayName": "IsActive",
+            "rid": "ri.BrandedProduct.isActive",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "retailPriceYen": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "RetailPriceYen",
-            "rid": "ri.BrandedProduct.retailPriceYen",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "skuCode": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SkuCode",
-            "rid": "ri.BrandedProduct.skuCode",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BrandedProduct.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "productName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ProductName",
+            "rid": "ri.BrandedProduct.productName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registrationTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegistrationTimestamp",
+            "rid": "ri.BrandedProduct.registrationTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BrandedProduct.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "retailPrice": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "RetailPrice",
+            "rid": "ri.BrandedProduct.retailPrice",
             "status": {
               "type": "active"
             },
@@ -1131,7 +1330,7 @@
     "OkaimonoOrder": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1140,12 +1339,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "priceGap",
+          "apiName": "brandedProduct",
           "cardinality": "ONE",
-          "displayName": "priceGap",
+          "displayName": "brandedProduct",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PriceGap.triggers-okaimono-order.OkaimonoOrder",
-          "objectTypeApiName": "PriceGap",
+          "linkTypeRid": "ri.BrandedProduct.branded-product-has-okaimono-order.OkaimonoOrder",
+          "objectTypeApiName": "BrandedProduct",
           "status": "ACTIVE"
         }
       ],
@@ -1153,7 +1352,7 @@
         "aliases": [],
         "apiName": "OkaimonoOrder",
         "datasources": [],
-        "description": "A dropship or direct order placed through the okaimono pipeline nodes for a qualified product.",
+        "description": "A placed order record for a branded product discovered through the pipeline.",
         "displayName": "Okaimono Order",
         "icon": {
           "color": "#2D72D2",
@@ -1163,6 +1362,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.OkaimonoOrder.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1223,60 +1434,84 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isFulfilled": {
+          "isDropship": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsFulfilled",
-            "rid": "ri.OkaimonoOrder.isFulfilled",
+            "displayName": "IsDropship",
+            "rid": "ri.OkaimonoOrder.isDropship",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "orderType": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OrderType",
-            "rid": "ri.OkaimonoOrder.orderType",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.OkaimonoOrder.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "placedAt": {
+          "orderDate": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "PlacedAt",
-            "rid": "ri.OkaimonoOrder.placedAt",
+            "displayName": "OrderDate",
+            "rid": "ri.OkaimonoOrder.orderDate",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "quantity": {
+          "orderNumber": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "Quantity",
-            "rid": "ri.OkaimonoOrder.quantity",
+            "displayName": "OrderNumber",
+            "rid": "ri.OkaimonoOrder.orderNumber",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "totalCostYen": {
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.OkaimonoOrder.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "status": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Status",
+            "rid": "ri.OkaimonoOrder.status",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "totalAmount": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "TotalCostYen",
-            "rid": "ri.OkaimonoOrder.totalCostYen",
+            "displayName": "TotalAmount",
+            "rid": "ri.OkaimonoOrder.totalAmount",
             "status": {
               "type": "active"
             },
@@ -1317,7 +1552,7 @@
     "PriceGap": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1326,20 +1561,28 @@
       },
       "linkTypes": [
         {
-          "apiName": "supplierListing",
+          "apiName": "brandedProduct",
           "cardinality": "ONE",
-          "displayName": "supplierListing",
+          "displayName": "brandedProduct",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SupplierListing.produces-price-gap.PriceGap",
+          "linkTypeRid": "ri.BrandedProduct.branded-product-has-price-gap.PriceGap",
+          "objectTypeApiName": "BrandedProduct",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "supplierListings",
+          "cardinality": "MANY",
+          "displayName": "supplierListings",
+          "linkTypeRid": "ri.PriceGap.price-gap-references-supplier-listing.SupplierListing",
           "objectTypeApiName": "SupplierListing",
           "status": "ACTIVE"
         },
         {
-          "apiName": "okaimonoOrders",
+          "apiName": "socialAnnouncements",
           "cardinality": "MANY",
-          "displayName": "okaimonoOrders",
-          "linkTypeRid": "ri.PriceGap.triggers-okaimono-order.OkaimonoOrder",
-          "objectTypeApiName": "OkaimonoOrder",
+          "displayName": "socialAnnouncements",
+          "linkTypeRid": "ri.PriceGap.price-gap-has-social-announcement.SocialAnnouncement",
+          "objectTypeApiName": "SocialAnnouncement",
           "status": "ACTIVE"
         }
       ],
@@ -1347,7 +1590,7 @@
         "aliases": [],
         "apiName": "PriceGap",
         "datasources": [],
-        "description": "A computed price differential between a branded product's retail price and a supplier listing, produced by the gap-analysis node.",
+        "description": "A detected price differential between a branded product and a supplier listing, recorded by the discovery pipeline.",
         "displayName": "Price Gap",
         "icon": {
           "color": "#2D72D2",
@@ -1357,12 +1600,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "computedAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "ComputedAt",
-            "rid": "ri.PriceGap.computedAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PriceGap.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "confidenceScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ConfidenceScore",
+            "rid": "ri.PriceGap.confidenceScore",
             "status": {
               "type": "active"
             },
@@ -1375,6 +1630,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.PriceGap.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "detectionTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DetectionTimestamp",
+            "rid": "ri.PriceGap.detectionTimestamp",
             "status": {
               "type": "active"
             },
@@ -1417,24 +1684,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "gapDirection": {
+          "gapAmount": {
             "dataType": {
-              "type": "string"
+              "type": "double"
             },
-            "displayName": "GapDirection",
-            "rid": "ri.PriceGap.gapDirection",
+            "displayName": "GapAmount",
+            "rid": "ri.PriceGap.gapAmount",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "gapPercent": {
+          "gapRatio": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "GapPercent",
-            "rid": "ri.PriceGap.gapPercent",
+            "displayName": "GapRatio",
+            "rid": "ri.PriceGap.gapRatio",
             "status": {
               "type": "active"
             },
@@ -1453,12 +1720,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isViable": {
+          "isSignificant": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsViable",
-            "rid": "ri.PriceGap.isViable",
+            "displayName": "IsSignificant",
+            "rid": "ri.PriceGap.isSignificant",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PriceGap.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PriceGap.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1499,7 +1790,7 @@
     "SocialAnnouncement": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1508,12 +1799,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "brandedProduct",
+          "apiName": "priceGap",
           "cardinality": "ONE",
-          "displayName": "brandedProduct",
+          "displayName": "priceGap",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.BrandedProduct.announces-social.SocialAnnouncement",
-          "objectTypeApiName": "BrandedProduct",
+          "linkTypeRid": "ri.PriceGap.price-gap-has-social-announcement.SocialAnnouncement",
+          "objectTypeApiName": "PriceGap",
           "status": "ACTIVE"
         }
       ],
@@ -1521,7 +1812,7 @@
         "aliases": [],
         "apiName": "SocialAnnouncement",
         "datasources": [],
-        "description": "A social-media or announcement record produced by the social-announce node for a promoted product.",
+        "description": "A published social media announcement about a discovered product or price gap.",
         "displayName": "Social Announcement",
         "icon": {
           "color": "#2D72D2",
@@ -1531,6 +1822,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SocialAnnouncement.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "contentHash": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ContentHash",
+            "rid": "ri.SocialAnnouncement.contentHash",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1549,6 +1864,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.SocialAnnouncement.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "engagementCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "EngagementCount",
+            "rid": "ri.SocialAnnouncement.engagementCount",
             "status": {
               "type": "active"
             },
@@ -1591,24 +1918,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "headline": {
+          "isPublished": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "Headline",
-            "rid": "ri.SocialAnnouncement.headline",
+            "displayName": "IsPublished",
+            "rid": "ri.SocialAnnouncement.isPublished",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsActive",
-            "rid": "ri.SocialAnnouncement.isActive",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SocialAnnouncement.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1627,12 +1954,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "publishedAt": {
+          "publishTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "PublishedAt",
-            "rid": "ri.SocialAnnouncement.publishedAt",
+            "displayName": "PublishTimestamp",
+            "rid": "ri.SocialAnnouncement.publishTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SocialAnnouncement.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1673,7 +2012,7 @@
     "SupplierListing": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1682,19 +2021,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "brandedProduct",
+          "apiName": "priceGap",
           "cardinality": "ONE",
-          "displayName": "brandedProduct",
+          "displayName": "priceGap",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.BrandedProduct.has-supplier-listing.SupplierListing",
-          "objectTypeApiName": "BrandedProduct",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "priceGaps",
-          "cardinality": "MANY",
-          "displayName": "priceGaps",
-          "linkTypeRid": "ri.SupplierListing.produces-price-gap.PriceGap",
+          "linkTypeRid": "ri.PriceGap.price-gap-references-supplier-listing.SupplierListing",
           "objectTypeApiName": "PriceGap",
           "status": "ACTIVE"
         }
@@ -1703,7 +2034,7 @@
         "aliases": [],
         "apiName": "SupplierListing",
         "datasources": [],
-        "description": "An OEM or supplier listing found during the supplier-search node, representing a wholesale or B2B price point.",
+        "description": "An OEM or supplier listing ingested from external sources for price comparison against branded products.",
         "displayName": "Supplier Listing",
         "icon": {
           "color": "#2D72D2",
@@ -1713,6 +2044,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SupplierListing.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1773,36 +2116,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "listingUrl": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ListingUrl",
-            "rid": "ri.SupplierListing.listingUrl",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "minimumOrderQty": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "MinimumOrderQty",
-            "rid": "ri.SupplierListing.minimumOrderQty",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "scrapedAt": {
+          "ingestionTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "ScrapedAt",
-            "rid": "ri.SupplierListing.scrapedAt",
+            "displayName": "IngestionTimestamp",
+            "rid": "ri.SupplierListing.ingestionTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isVerified": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsVerified",
+            "rid": "ri.SupplierListing.isVerified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "listedPrice": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ListedPrice",
+            "rid": "ri.SupplierListing.listedPrice",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SupplierListing.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SupplierListing.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceUrl": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceUrl",
+            "rid": "ri.SupplierListing.sourceUrl",
             "status": {
               "type": "active"
             },
@@ -1815,18 +2194,6 @@
             },
             "displayName": "SupplierName",
             "rid": "ri.SupplierListing.supplierName",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "unitPriceYen": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "UnitPriceYen",
-            "rid": "ri.SupplierListing.unitPriceYen",
             "status": {
               "type": "active"
             },
@@ -1867,7 +2234,7 @@
     "TsukuruOrder": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1880,7 +2247,7 @@
           "cardinality": "ONE",
           "displayName": "brandedProduct",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.BrandedProduct.triggers-tsukuru-order.TsukuruOrder",
+          "linkTypeRid": "ri.BrandedProduct.branded-product-has-tsukuru-order.TsukuruOrder",
           "objectTypeApiName": "BrandedProduct",
           "status": "ACTIVE"
         }
@@ -1889,7 +2256,7 @@
         "aliases": [],
         "apiName": "TsukuruOrder",
         "datasources": [],
-        "description": "A custom-manufacturing or made-to-order request initiated by the tsukuru-order node.",
+        "description": "A manufacturing request sent to a supplier for custom or branded production.",
         "displayName": "Tsukuru Order",
         "icon": {
           "color": "#2D72D2",
@@ -1899,12 +2266,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TsukuruOrder.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.TsukuruOrder.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "deadline": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "Deadline",
+            "rid": "ri.TsukuruOrder.deadline",
             "status": {
               "type": "active"
             },
@@ -1935,24 +2326,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "estimatedCostYen": {
+          "estimatedCost": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "EstimatedCostYen",
-            "rid": "ri.TsukuruOrder.estimatedCostYen",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "estimatedLeadDays": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "EstimatedLeadDays",
-            "rid": "ri.TsukuruOrder.estimatedLeadDays",
+            "displayName": "EstimatedCost",
+            "rid": "ri.TsukuruOrder.estimatedCost",
             "status": {
               "type": "active"
             },
@@ -1983,24 +2362,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "requestedAt": {
+          "isApproved": {
             "dataType": {
-              "type": "timestamp"
+              "type": "boolean"
             },
-            "displayName": "RequestedAt",
-            "rid": "ri.TsukuruOrder.requestedAt",
+            "displayName": "IsApproved",
+            "rid": "ri.TsukuruOrder.isApproved",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "specification": {
+          "manufactureRequestDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ManufactureRequestDate",
+            "rid": "ri.TsukuruOrder.manufactureRequestDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Specification",
-            "rid": "ri.TsukuruOrder.specification",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TsukuruOrder.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "quantity": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "Quantity",
+            "rid": "ri.TsukuruOrder.quantity",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TsukuruOrder.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2037,54 +2452,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "hakkenOemPriceComparisonGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "hakkenOemPriceComparisonGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.hakken-oem-price-comparison-to-repository-anchor.BrandedProduct",
+          "objectTypeApiName": "BrandedProduct",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "hakkenOemPriceComparisonDomainItems",
+          "cardinality": "MANY",
+          "displayName": "hakkenOemPriceComparisonDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.hakken-oem-price-comparison-to-canonical-parent.BrandedProduct",
+          "objectTypeApiName": "BrandedProduct",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiHakken",
-    "description": "Ontology for the branded-product vs OEM/supplier price-comparison pipeline that ingests listings, detects price gaps, and promotes qualified products through a kotoba knowledge graph.",
-    "displayName": "Hakken OEM Price Discovery Ontology",
+    "description": "Ontology for the branded-product vs OEM price-comparison discovery pipeline that ingests supplier listings, detects price gaps, and records findings without executing commerce.",
+    "displayName": "Hakken Discovery Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-hakken-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

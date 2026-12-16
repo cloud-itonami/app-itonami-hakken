@@ -11,8 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerBrandedProduct {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    brandName: {
-      displayName: 'BrandName';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    categoryCode: {
+      displayName: 'CategoryCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -22,12 +28,6 @@ export namespace registerBrandedProduct {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    discoveryStatus: {
-      displayName: 'DiscoveryStatus';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -53,23 +53,41 @@ export namespace registerBrandedProduct {
       nullable: false;
       type: 'string';
     };
-    lastScannedAt: {
-      displayName: 'LastScannedAt';
+    isActive: {
+      displayName: 'IsActive';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    productName: {
+      displayName: 'ProductName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    registrationTimestamp: {
+      displayName: 'RegistrationTimestamp';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    retailPriceYen: {
-      displayName: 'RetailPriceYen';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    retailPrice: {
+      displayName: 'RetailPrice';
       multiplicity: false;
       nullable: false;
       type: 'double';
-    };
-    skuCode: {
-      displayName: 'SkuCode';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,14 +104,14 @@ export namespace registerBrandedProduct {
   };
 
   /**
-   * Registers a new branded product into the discovery pipeline and sets its initial phase to trend-scan.
+   * Registers a new branded product into the discovery catalogue with retail price and ISIC category.
    */
   export interface Params {
-    readonly brandName: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly categoryCode: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly discoveryStatus?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -103,11 +121,17 @@ export namespace registerBrandedProduct {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastScannedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly retailPriceYen: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly skuCode: ActionParam.PrimitiveType<'string'>;
+    readonly productName: ActionParam.PrimitiveType<'string'>;
+
+    readonly registrationTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly retailPrice: ActionParam.PrimitiveType<'double'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace registerBrandedProduct {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new branded product into the discovery pipeline and sets its initial phase to trend-scan.
+     * Registers a new branded product into the discovery catalogue with retail price and ISIC category.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerBrandedProduct.Params,
@@ -132,29 +156,32 @@ export namespace registerBrandedProduct {
 }
 
 /**
- * Registers a new branded product into the discovery pipeline and sets its initial phase to trend-scan.
+ * Registers a new branded product into the discovery catalogue with retail price and ISIC category.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} brandName
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} categoryCode
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} [discoveryStatus]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastScannedAt]
- * @param {ActionParam.PrimitiveType<"double">} retailPriceYen
- * @param {ActionParam.PrimitiveType<"string">} skuCode
+ * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} productName
+ * @param {ActionParam.PrimitiveType<"timestamp">} [registrationTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} retailPrice
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerBrandedProduct extends ActionDefinition<registerBrandedProduct.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerBrandedProduct';
-    description: 'Registers a new branded product into the discovery pipeline and sets its initial phase to trend-scan.';
+    description: 'Registers a new branded product into the discovery catalogue with retail price and ISIC category.';
     displayName: 'Register Branded Product';
     modifiedEntities: {
       BrandedProduct: {
